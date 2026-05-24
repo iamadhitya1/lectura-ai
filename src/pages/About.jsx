@@ -55,7 +55,7 @@ export default function About() {
         </div>
 
         <a
-          href="https://rewrite-labs.netlify.app"
+          href="https://rewritelabs.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold-500/15 border border-gold-500/40 text-gold-300 hover:bg-gold-500/25 rounded-xl text-sm font-medium transition-all"

@@ -137,6 +137,28 @@ ${text}`
   } catch { return []; }
 }
 
+// ── Whisper audio transcription (Groq only) ───────────────────────────────────
+export async function transcribeAudio(apiKey, file, language = '') {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('model', 'whisper-large-v3-turbo');
+  formData.append('response_format', 'text');
+  if (language) formData.append('language', language);
+
+  const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}` },
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err?.error?.message || `Whisper API error ${res.status}`);
+  }
+
+  return await res.text();
+}
+
 // ── Q&A with document ─────────────────────────────────────────────────────────
 export function askQuestion(provider, apiKey, model, docText, question) {
   return call(provider, apiKey, model,

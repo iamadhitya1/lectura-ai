@@ -1,8 +1,10 @@
 import { useState, useRef } from 'react';
-import { BookOpen, Sparkles, MessageCircle, Lightbulb, Save, Download, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { BookOpen, Sparkles, MessageCircle, Lightbulb, Save, Download, AlertCircle, Brain } from 'lucide-react';
 import { useApi } from '../context/ApiContext';
 import { extractTextFromPDF, extractTextFromDOCX, truncateText } from '../utils/parseDoc';
 import { getSummary, getKeyConcepts, askQuestion } from '../utils/llm';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 
 function Spinner() {
   return (
@@ -15,6 +17,7 @@ function Spinner() {
 
 export default function Analyze() {
   const { provider, apiKey, model, isConfigured, setShowModal } = useApi();
+  const navigate = useNavigate();
 
   const [docText,   setDocText]   = useState('');
   const [fileName,  setFileName]  = useState('');
@@ -85,10 +88,59 @@ export default function Analyze() {
       content: summary || docText,
       date:    new Date().toLocaleString(),
     });
-    if (notes.length > 20) notes.pop();
+    if (notes.length > 50) notes.pop();
     localStorage.setItem('lectura_notes', JSON.stringify(notes));
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
+  };
+
+  const handleStudyThis = () => {
+    const content = summary || docText;
+    if (!content) return;
+    // Save to notes first so it shows in the library too
+    const notes = JSON.parse(localStorage.getItem('lectura_notes') || '[]');
+    const title = fileName || `Document — ${new Date().toLocaleDateString()}`;
+    if (!notes.find(n => n.title === title)) {
+      notes.unshift({ id: Date.now().toString(), title, type: 'document', content, date: new Date().toLocaleString() });
+      if (notes.length > 50) notes.pop();
+      localStorage.setItem('lectura_notes', JSON.stringify(notes));
+    }
+    // Navigate to Study Tools with content pre-filled via router state
+    navigate('/study', { state: { content, title } });
+  };
+
+  const handleDownload = () => {
+    const base  = fileName ? fileName.replace(/\.[^.]+$/, '') : 'document';
+    const stamp = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+    let content = '';
+    let filename = '';
+
+    if (activeTab === 'summary' && summary) {
+      content  = summary;
+      filename = `${base}-summary-${stamp}.md`;
+    } else if (activeTab === 'concepts' && concepts.length > 0) {
+      content  = `# Key Concepts — ${base}\n\n`
+               + concepts.map(c => `## ${c.term}\n${c.definition}`).join('\n\n');
+      filename = `${base}-concepts-${stamp}.md`;
+    } else if (activeTab === 'qa' && qaMessages.length > 0) {
+      content  = `# Q&A — ${base}\n\n`
+               + qaMessages
+                   .map(m => m.role === 'user'
+                     ? `**You:** ${m.content}`
+                     : `**Lectura.AI:** ${m.content}`)
+                   .join('\n\n---\n\n');
+      filename = `${base}-qa-${stamp}.md`;
+    } else {
+      return;
+    }
+
+    const blob = new Blob([content], { type: 'text/markdown' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const hasResults = summary || concepts.length > 0;
@@ -189,9 +241,22 @@ export default function Analyze() {
                 <Icon className="w-3.5 h-3.5" /> {label}
               </button>
             ))}
-            <div className="ml-auto flex items-center px-3 gap-2">
+            <div className="ml-auto flex items-center px-3 gap-3">
               <button onClick={handleSave} className="text-xs text-stone-500 hover:text-gold-400 flex items-center gap-1 transition-colors">
                 <Save className="w-3.5 h-3.5" /> {saved ? 'Saved ✓' : 'Save'}
+              </button>
+              <button
+                onClick={handleDownload}
+                title="Download as Markdown"
+                className="text-xs text-stone-500 hover:text-gold-400 flex items-center gap-1 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" /> .md
+              </button>
+              <button
+                onClick={handleStudyThis}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-stone-950 font-semibold rounded-lg text-xs transition-all"
+              >
+                <Brain className="w-3.5 h-3.5" /> Study This
               </button>
             </div>
           </div>
@@ -199,7 +264,7 @@ export default function Analyze() {
           <div className="p-6">
             {/* Summary */}
             {activeTab === 'summary' && (
-              <div className="text-stone-300 text-sm leading-relaxed whitespace-pre-wrap">{summary}</div>
+              <MarkdownRenderer content={summary} />
             )}
 
             {/* Key Concepts */}

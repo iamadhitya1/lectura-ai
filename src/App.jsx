@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Transcribe from './pages/Transcribe';
 import Analyze from './pages/Analyze';
 import StudyTools from './pages/StudyTools';
+import NotesLibrary from './pages/NotesLibrary';
 import HowToUse from './pages/HowToUse';
 import About from './pages/About';
 
@@ -22,6 +23,7 @@ function AppInner() {
           <Route path="/transcribe" element={<Transcribe />} />
           <Route path="/analyze"    element={<Analyze />} />
           <Route path="/study"      element={<StudyTools />} />
+          <Route path="/notes"      element={<NotesLibrary />} />
           <Route path="/how-to-use" element={<HowToUse />} />
           <Route path="/about"      element={<About />} />
         </Routes>

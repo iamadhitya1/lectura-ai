@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Mic, BookOpen, Brain, HelpCircle, User, Key, Menu, X } from 'lucide-react';
+import { Mic, BookOpen, Brain, Library, HelpCircle, User, Key, Menu, X } from 'lucide-react';
 import { useApi } from '../context/ApiContext';
 
 const NAV_LINKS = [
   { to: '/transcribe',  label: 'Transcribe',  icon: Mic },
   { to: '/analyze',     label: 'Analyze',     icon: BookOpen },
   { to: '/study',       label: 'Study Tools', icon: Brain },
+  { to: '/notes',       label: 'My Notes',    icon: Library },
   { to: '/how-to-use',  label: 'How to Use',  icon: HelpCircle },
   { to: '/about',       label: 'About',       icon: User },
 ];
