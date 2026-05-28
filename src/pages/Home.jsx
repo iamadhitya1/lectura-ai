@@ -44,7 +44,7 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-4 pt-24 pb-20 text-center">
         <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5 text-sm text-gold-400 mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-          Powered by Groq & Google Gemini — your API key, your data
+          Powered by Groq AI — no API key needed, sign in and go
         </div>
         <h1 className="font-serif text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
           Your Academic{' '}
@@ -140,7 +140,7 @@ export default function Home() {
             <div>
               <h3 className="text-white font-semibold mb-1">Built privacy-first</h3>
               <p className="text-stone-400 text-sm leading-relaxed">
-                Documents and audio are processed entirely in your browser. Only extracted text reaches the AI API — and only when you ask. No backend. No storage. No tracking.
+                Documents and audio are parsed entirely in your browser — they never leave your device. Only the extracted text is sent to the AI, and only when you ask. No document storage. No tracking.
               </p>
             </div>
           </div>

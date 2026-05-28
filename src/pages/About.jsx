@@ -5,7 +5,7 @@ const PRODUCTS = [
   { name: 'FocusVision',  desc: 'AI-powered distraction detection for deep work', url: 'https://focusvision-rwl.vercel.app/' },
   { name: 'DataPulse',    desc: 'Real-time data analytics for teams',             url: 'https://datapulse-rwl.vercel.app/' },
   { name: 'Rewrite OS',   desc: 'A life improvement operating system',            url: 'https://rewriteos-rwl.vercel.app/' },
-  { name: 'Unclause',     desc: 'Legal document analyzer in plain English',       url: '#' },
+  { name: 'Unclause',     desc: 'Legal document analyzer in plain English',       url: 'https://unclause-rwl.vercel.app/' },
 ];
 
 const SKILLS = ['RAG Systems', 'Autonomous AI Agents', 'Python', 'Java', 'C++', 'TensorFlow.js', 'Tech Scriptwriting', 'Product Design'];
@@ -111,7 +111,7 @@ export default function About() {
           className="inline-flex items-center gap-2 px-6 py-3 bg-gold-500 hover:bg-gold-400 text-stone-950 font-semibold rounded-xl transition-all text-sm">
           Try Lectura.AI <ArrowRight className="w-4 h-4" />
         </Link>
-        <p className="text-stone-600 text-xs mt-3">Free to use · Your API key · Your data</p>
+        <p className="text-stone-600 text-xs mt-3">Free to try · No API key needed · Sign in and go</p>
       </div>
     </div>
   );

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Mic, BookOpen, Brain, Library, HelpCircle, User, Key, Menu, X } from 'lucide-react';
-import { useApi } from '../context/ApiContext';
+import { Mic, BookOpen, Brain, Library, HelpCircle, User, Menu, X, Zap } from 'lucide-react';
+import { SignedIn, SignedOut, UserButton, SignInButton } from '@clerk/clerk-react';
+import { usePro } from '../hooks/usePro';
+import PricingModal from './PricingModal';
 
 const NAV_LINKS = [
   { to: '/transcribe',  label: 'Transcribe',  icon: Mic },
@@ -13,13 +15,16 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const { pathname } = useLocation();
-  const { isConfigured, apiKey, setShowModal } = useApi();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname }                  = useLocation();
+  const { isPro, loading, activatePro } = usePro();
+  const [mobileOpen, setMobileOpen]   = useState(false);
+  const [showPricing, setShowPricing] = useState(false);
 
   return (
+    <>
     <nav className="sticky top-0 z-40 border-b border-stone-800/60 bg-[#0f0e0c]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <div className="w-8 h-8 rounded-lg bg-gold-500/20 border border-gold-500/40 flex items-center justify-center">
@@ -48,19 +53,26 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* API Key Button */}
+        {/* Auth + Upgrade */}
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowModal(true)}
-            className={`hidden md:flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
-              isConfigured
-                ? 'border-gold-500/40 bg-gold-500/10 text-gold-400 hover:bg-gold-500/20'
-                : 'border-stone-700 bg-stone-800/60 text-stone-400 hover:text-white hover:border-stone-600'
-            }`}
-          >
-            <Key className="w-3.5 h-3.5" />
-            {isConfigured ? `Key set ✓` : 'Add API Key'}
-          </button>
+          <SignedIn>
+            {!isPro && !loading && (
+              <button
+                onClick={() => setShowPricing(true)}
+                className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-gold-500 hover:bg-gold-400 text-stone-950 transition-all"
+              >
+                <Zap className="w-3.5 h-3.5" /> Upgrade to Pro
+              </button>
+            )}
+            <UserButton afterSignOutUrl="/" />
+          </SignedIn>
+          <SignedOut>
+            <SignInButton mode="modal">
+              <button className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-600 bg-stone-800/60 text-stone-300 hover:text-white hover:border-stone-500 transition-all">
+                Sign In
+              </button>
+            </SignInButton>
+          </SignedOut>
 
           {/* Mobile menu toggle */}
           <button
@@ -90,15 +102,36 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <button
-            onClick={() => { setShowModal(true); setMobileOpen(false); }}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-stone-400 hover:text-white hover:bg-stone-800/60 transition-all"
-          >
-            <Key className="w-4 h-4" />
-            {isConfigured ? 'API Key set ✓' : 'Add API Key'}
-          </button>
+          <SignedIn>
+            {!isPro && !loading && (
+              <button
+                onClick={() => { setShowPricing(true); setMobileOpen(false); }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-stone-950 bg-gold-500 hover:bg-gold-400 transition-all"
+              >
+                <Zap className="w-4 h-4" /> Upgrade to Pro
+              </button>
+            )}
+          </SignedIn>
+          <SignedOut>
+            <SignInButton mode="modal">
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-stone-400 hover:text-white hover:bg-stone-800/60 transition-all"
+              >
+                Sign In
+              </button>
+            </SignInButton>
+          </SignedOut>
         </div>
       )}
     </nav>
+
+    {showPricing && (
+      <PricingModal
+        onClose={() => setShowPricing(false)}
+        onUpgrade={(subId) => { activatePro(subId); setShowPricing(false); }}
+      />
+    )}
+    </>
   );
 }

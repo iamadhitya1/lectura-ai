@@ -1,19 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Mic, BookOpen, Brain, Key, ArrowRight, CheckCircle } from 'lucide-react';
+import { Mic, BookOpen, Brain, ArrowRight, CheckCircle, Lock } from 'lucide-react';
 
 const SECTIONS = [
-  {
-    icon: Key,
-    step: '0',
-    title: 'Get a Free API Key (One-Time Setup)',
-    color: 'text-stone-400',
-    bg: 'bg-stone-500/10 border-stone-500/30',
-    items: [
-      { label: 'Option A — Groq (Recommended)', detail: 'Go to console.groq.com/keys → Sign in → Create API key → Copy it (starts with gsk_). Completely free, no credit card.' },
-      { label: 'Option B — Google Gemini', detail: 'Go to aistudio.google.com/app/apikey → Sign in with Google → Create API key (starts with AIza). Free tier, no credit card.' },
-      { label: 'In the app', detail: 'Click "Add API Key" in the top-right navbar → Select your provider → Paste your key → Save. Done. Your key lives in memory only.' },
-    ],
-  },
   {
     icon: Mic,
     step: '1',
@@ -24,8 +12,8 @@ const SECTIONS = [
       { label: 'Use Chrome or Edge', detail: 'Live transcription uses your browser\'s built-in speech recognition. It works best in Google Chrome or Microsoft Edge.' },
       { label: 'Press Record and start speaking', detail: 'Your words appear in the Raw Transcript panel in real-time with zero delay. No installation needed.' },
       { label: 'Press Stop when done', detail: 'Your full transcript is now visible. You can edit it directly in the panel if needed.' },
-      { label: 'Click "Format with AI"', detail: 'The AI restructures your raw transcript into clean study notes with headings, bullet points, and a key takeaways section.' },
-      { label: 'Save or Download', detail: 'Hit Save to store the note locally for use in Study Tools, or Download to get a .txt file on your device.' },
+      { label: 'Click "Format with AI"', detail: 'Lectura\'s AI restructures your raw transcript into clean study notes with headings, bullet points, and a key takeaways section. Free users get 2 formats — upgrade to Pro for unlimited.' },
+      { label: 'Save or Download', detail: 'Hit Save to store the note locally for use in Study Tools, or Download to get a Markdown file on your device.' },
     ],
   },
   {
@@ -36,10 +24,10 @@ const SECTIONS = [
     bg: 'bg-blue-500/10 border-blue-500/30',
     items: [
       { label: 'Upload your file', detail: 'Drag and drop (or click to browse) any PDF or DOCX — textbooks, research papers, lecture slides, essays.' },
-      { label: 'The file is parsed in your browser', detail: 'Text is extracted using PDF.js or Mammoth.js — nothing is uploaded to any server. Only the extracted text goes to the AI.' },
-      { label: 'Click Analyse Document', detail: 'The AI generates a plain-English summary and extracts 8–12 key concepts with definitions simultaneously.' },
+      { label: 'The file is parsed in your browser', detail: 'Text is extracted using PDF.js or Mammoth.js — the raw file never leaves your device. Only the extracted text is sent to the AI.' },
+      { label: 'Click Analyse Document', detail: 'Lectura\'s AI generates a plain-English summary and extracts 8–12 key concepts with definitions simultaneously. Free users get 2 analyses — upgrade for unlimited.' },
       { label: 'Switch tabs to explore', detail: 'Summary tab — concise overview. Key Concepts tab — important terms and definitions. Ask a Question tab — chat with your document.' },
-      { label: 'Save for Study Tools', detail: 'Click Save to store the summary so you can use it to generate flashcards or a quiz in the Study Tools page.' },
+      { label: 'Save for Study Tools', detail: 'Click Save to store the summary so you can use it to generate flashcards or a quiz in the Study Tools page (Pro feature).' },
     ],
   },
   {
@@ -48,6 +36,7 @@ const SECTIONS = [
     title: 'Study Tools',
     color: 'text-gold-400',
     bg: 'bg-gold-500/10 border-gold-500/30',
+    badge: 'Pro',
     items: [
       { label: 'Load your notes', detail: 'Paste text directly, or click a saved note from the Saved Notes panel (anything you saved from Transcribe or Analyze appears here).' },
       { label: 'Generate Flashcards', detail: 'The AI creates 10 flashcards — term on the front, definition on the back. Click a card to flip it. Use Previous/Next to navigate.' },
@@ -59,12 +48,12 @@ const SECTIONS = [
 ];
 
 const TIPS = [
-  'Record lectures in Chrome for the most accurate transcription',
+  'Record lectures in Chrome for the most accurate live transcription',
   'Format with AI right after recording — do not wait',
   'Save notes from Transcribe and Analyze to use them in Study Tools',
-  'Use the Document Q&A for specific exam questions ("What are the penalties in clause 4?")',
-  'Run the quiz multiple times — repetition is how you retain',
-  'Use Gemini 2.0 Flash for the fastest responses; LLaMA 3.3 70B for the most thorough ones',
+  'Use Document Q&A for specific exam questions ("What are the main arguments in chapter 3?")',
+  'Run the quiz multiple times — repetition is how you retain information',
+  'Upload audio files directly in the Transcribe tab for Whisper-powered transcription (Pro feature)',
 ];
 
 export default function HowToUse() {
@@ -73,21 +62,26 @@ export default function HowToUse() {
       <div className="mb-10">
         <h1 className="font-serif text-3xl font-bold text-white mb-2">How to Use Lectura.AI</h1>
         <p className="text-stone-400 text-sm leading-relaxed">
-          From raw lecture audio to exam-ready flashcards in under five minutes. Here's everything you need to know.
+          From raw lecture audio to exam-ready flashcards in under five minutes. Sign in once — no API key, no setup.
         </p>
       </div>
 
       <div className="space-y-6 mb-10">
-        {SECTIONS.map(({ icon: Icon, step, title, color, bg, items }) => (
+        {SECTIONS.map(({ icon: Icon, step, title, color, bg, badge, items }) => (
           <div key={step} className="glass-card rounded-2xl overflow-hidden">
-            <div className={`px-6 py-4 border-b border-stone-800/60 flex items-center gap-3`}>
+            <div className="px-6 py-4 border-b border-stone-800/60 flex items-center gap-3">
               <div className={`w-8 h-8 rounded-lg ${bg} border flex items-center justify-center`}>
                 <Icon className={`w-4 h-4 ${color}`} />
               </div>
-              <div>
-                {step !== '0' && <p className="text-stone-600 text-xs">Step {step}</p>}
+              <div className="flex-1">
+                <p className="text-stone-600 text-xs">Step {step}</p>
                 <h2 className="text-white font-semibold font-serif">{title}</h2>
               </div>
+              {badge && (
+                <span className="flex items-center gap-1 bg-gold-500/15 border border-gold-500/30 text-gold-400 text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                  <Lock className="w-2.5 h-2.5" /> {badge}
+                </span>
+              )}
             </div>
             <div className="p-6 space-y-4">
               {items.map((item, i) => (
@@ -107,7 +101,7 @@ export default function HowToUse() {
       {/* Pro Tips */}
       <div className="glass-card rounded-2xl p-6 mb-8">
         <h2 className="font-serif text-white font-semibold mb-4 flex items-center gap-2">
-          💡 Pro Tips to Get the Most Out of Lectura.AI
+          💡 Tips to Get the Most Out of Lectura.AI
         </h2>
         <ul className="space-y-2">
           {TIPS.map((tip, i) => (
@@ -120,14 +114,15 @@ export default function HowToUse() {
 
       {/* Privacy */}
       <div className="bg-gold-500/5 border border-gold-500/20 rounded-2xl p-6 mb-8">
-        <h2 className="text-white font-semibold mb-3 flex items-center gap-2">🔒 Your Privacy is Protected</h2>
+        <h2 className="text-white font-semibold mb-3 flex items-center gap-2">🔒 Privacy & How It Works</h2>
         <ul className="space-y-2">
           {[
-            'Audio is captured and transcribed entirely by your browser — it never leaves your device',
-            'Documents (PDF/DOCX) are parsed in-browser using PDF.js and Mammoth.js',
-            'Only the extracted plain text is sent to your chosen AI provider (Groq or Gemini) — and only when you click Analyse or Format',
-            'Your API key is stored in JavaScript memory only. It is gone the moment you close or refresh the tab',
-            'Lectura.AI has no backend server, no database, and no analytics',
+            'Audio is captured and live-transcribed entirely by your browser — it never leaves your device',
+            'Documents (PDF/DOCX) are parsed in-browser using PDF.js and Mammoth.js — the raw file never uploads',
+            'Only the extracted plain text is sent to Lectura\'s secure server for AI processing',
+            'AI processing is powered by Groq\'s infrastructure — fast, private, and reliable',
+            'No API key required — everything is handled on the server; just sign in and go',
+            'Saved notes are stored locally in your browser using localStorage',
           ].map((line, i) => (
             <li key={i} className="flex gap-2 text-stone-400 text-sm leading-relaxed">
               <span className="text-gold-400 mt-0.5">✓</span> {line}
