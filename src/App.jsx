@@ -9,6 +9,7 @@ import StudyTools from './pages/StudyTools';
 import NotesLibrary from './pages/NotesLibrary';
 import HowToUse from './pages/HowToUse';
 import About from './pages/About';
+import Legal from './pages/Legal';
 
 function ProtectedRoute({ children }) {
   return (
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/"           element={<Home />} />
             <Route path="/how-to-use" element={<HowToUse />} />
             <Route path="/about"      element={<About />} />
+            <Route path="/legal"      element={<Legal />} />
             <Route path="/transcribe" element={<ProtectedRoute><Transcribe /></ProtectedRoute>} />
             <Route path="/analyze"    element={<ProtectedRoute><Analyze /></ProtectedRoute>} />
             <Route path="/study"      element={<ProtectedRoute><StudyTools /></ProtectedRoute>} />

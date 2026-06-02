@@ -17,7 +17,16 @@ export default function Footer() {
           <Link to="/about" className="text-gold-500 hover:text-gold-300 transition-colors">M Adhitya</Link>
           {' '}· Rewrite Labs
         </p>
-        <p className="text-stone-700 text-xs">© 2026 Rewrite Labs. All rights reserved.</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-700 justify-center">
+          <span>© 2026 Rewrite Labs.</span>
+          <Link to="/legal" className="hover:text-stone-500 transition-colors">Privacy</Link>
+          <span>·</span>
+          <Link to="/legal" className="hover:text-stone-500 transition-colors">Terms</Link>
+          <span>·</span>
+          <Link to="/legal" className="hover:text-stone-500 transition-colors">Refund Policy</Link>
+          <span>·</span>
+          <a href="mailto:support@rewritelabs.in" className="hover:text-stone-500 transition-colors">Contact</a>
+        </div>
       </div>
     </footer>
   );
