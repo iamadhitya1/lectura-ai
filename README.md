@@ -139,9 +139,9 @@ npm run dev
 
 ## 👨‍💻 Author
 
-**M. Adhitya** — AI Specialist, Tech Scriptwriter, and Founder of Rewrite Labs.
+**[M. Adhitya](https://iamadhitya.vercel.app)** — Founder of [Rewrite Labs](https://rewritelabs.vercel.app), final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
 
-🌐 [rewrite-labs.netlify.app](https://rewrite-labs.netlify.app/)
+🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/loveadhitya/) · [GitHub](https://github.com/iamadhitya1)
 
 ### Other products by Rewrite Labs
 - [Unclause](https://unclause-rwl.vercel.app/) — Legal document analyzer
