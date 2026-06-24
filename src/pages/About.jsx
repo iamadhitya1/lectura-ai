@@ -26,13 +26,13 @@ export default function About() {
           </div>
           <div>
             <h2 className="font-serif text-2xl font-bold text-white mb-1">M. Adhitya</h2>
-            <p className="text-gold-400 text-sm font-medium">AI Specialist · Tech Scriptwriter · Founder, Rewrite Labs</p>
+            <p className="text-gold-400 text-sm font-medium">AI Specialist · Tech Scriptwriter · Rewrite Labs Personal Studio</p>
           </div>
         </div>
 
         <div className="space-y-4 mb-6">
           <p className="text-stone-300 leading-relaxed text-sm">
-            M. Adhitya is an AI Specialist and Tech Scriptwriter, and the founder of Rewrite Labs — an AI-focused product studio that builds practical, intelligent tools for everyday problems.
+            M. Adhitya is an AI Specialist and Tech Scriptwriter who runs Rewrite Labs — a personal studio that builds practical, intelligent AI tools for everyday problems.
           </p>
           <p className="text-stone-300 leading-relaxed text-sm">
             He specialises in RAG (Retrieval-Augmented Generation) systems and autonomous AI agents, with hands-on experience in Python, Java, and C++. His work sits at the intersection of computer vision, deep tech, and applied AI.
@@ -73,7 +73,7 @@ export default function About() {
           <h2 className="font-serif text-xl font-bold text-white">Rewrite Labs</h2>
         </div>
         <p className="text-stone-300 leading-relaxed text-sm mb-6">
-          Rewrite Labs is an AI-focused product studio building practical, intelligent tools for everyday problems. Founded with a belief that technology should simplify life — not complicate it — Rewrite Labs ships products at the intersection of AI, productivity, and accessibility.
+          Rewrite Labs is a personal studio building practical, intelligent AI tools for everyday problems. Built on the belief that technology should simplify life — not complicate it — it ships products at the intersection of AI, productivity, and accessibility.
         </p>
         <p className="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-3">Other products</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
