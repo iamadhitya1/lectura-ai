@@ -40,7 +40,7 @@ export default function Legal() {
           </ul>
 
           <H3>Data retention & deletion</H3>
-          <P>Account data is retained as long as your account is active. Email <b className="text-stone-200">support@rewritelabs.in</b> to request deletion — processed within 7 business days.</P>
+          <P>Account data is retained as long as your account is active. Email <b className="text-stone-200">rewritelabshq@gmail.com</b> to request deletion — processed within 7 business days.</P>
 
           <H3>Cookies</H3>
           <P>We use only essential session cookies set by Clerk for authentication. We do not use tracking or advertising cookies.</P>
@@ -58,7 +58,7 @@ export default function Legal() {
 
           <H3>Subscriptions & billing</H3>
           <ul className="list-disc pl-5 space-y-1 text-stone-400 text-sm leading-relaxed mb-3">
-            <li>Pro subscriptions are billed monthly or annually and auto-renew until cancelled.</li>
+            <li>Pro subscriptions are billed monthly (₹199) or yearly (₹1,499) via Razorpay and auto-renew until cancelled.</li>
             <li>You may cancel at any time; Pro access continues until the end of the current billing period.</li>
             <li>Prices are in Indian Rupees (INR) inclusive of applicable taxes.</li>
             <li><b className="text-stone-200">Grandfathered pricing:</b> Your subscription price is locked in permanently. Future price increases only apply to new subscriptions — your rate will never change as long as your subscription stays active.</li>
@@ -83,7 +83,7 @@ export default function Legal() {
           <P>If you are not satisfied with your Pro subscription, you may request a <b className="text-stone-200">full refund within 7 days</b> of your first payment. No questions asked.</P>
 
           <H3>How to request a refund</H3>
-          <P>Email <a href="mailto:support@rewritelabs.in" className="text-gold-400 hover:text-gold-300 transition-colors font-semibold">support@rewritelabs.in</a> with subject "Refund Request" and include:</P>
+          <P>Email <a href="mailto:rewritelabshq@gmail.com" className="text-gold-400 hover:text-gold-300 transition-colors font-semibold">rewritelabshq@gmail.com</a> with subject "Refund Request" and include:</P>
           <ul className="list-disc pl-5 space-y-1 text-stone-400 text-sm leading-relaxed mb-3">
             <li>Your registered email address</li>
             <li>Date of payment</li>
@@ -102,7 +102,7 @@ export default function Legal() {
         <Section title="Contact Us">
           <P>For support, questions, or refund requests:</P>
           <ul className="list-disc pl-5 space-y-1 text-stone-400 text-sm leading-relaxed mb-3">
-            <li><b className="text-stone-200">Email:</b> <a href="mailto:support@rewritelabs.in" className="text-gold-400 hover:text-gold-300 transition-colors">support@rewritelabs.in</a></li>
+            <li><b className="text-stone-200">Email:</b> <a href="mailto:rewritelabshq@gmail.com" className="text-gold-400 hover:text-gold-300 transition-colors">rewritelabshq@gmail.com</a></li>
             <li><b className="text-stone-200">Product:</b> Lectura.AI by Rewrite Labs</li>
             <li><b className="text-stone-200">Response time:</b> within 2 business days</li>
           </ul>

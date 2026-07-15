@@ -25,7 +25,7 @@ export default function Footer() {
           <span>·</span>
           <Link to="/legal" className="hover:text-stone-500 transition-colors">Refund Policy</Link>
           <span>·</span>
-          <a href="mailto:support@rewritelabs.in" className="hover:text-stone-500 transition-colors">Contact</a>
+          <a href="mailto:rewritelabshq@gmail.com?subject=Lectura.AI%20Support" className="hover:text-stone-500 transition-colors">Contact</a>
         </div>
       </div>
     </footer>
