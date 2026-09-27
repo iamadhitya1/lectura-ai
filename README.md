@@ -141,7 +141,7 @@ npm run dev
 
 **[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
 
-🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/loveadhitya/) · [GitHub](https://github.com/iamadhitya1)
+🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/iamadhitya/) · [GitHub](https://github.com/iamadhitya1)
 
 ### Other products by Rewrite Labs
 - [Unclause](https://unclause-rwl.vercel.app/) — Legal document analyzer
